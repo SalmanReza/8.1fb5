@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring-edge marker variations · Prayer Times</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060708;
+    --card: #0d0f12;
+    --line: rgba(255, 255, 255, .09);
+    --line-soft: rgba(255, 255, 255, .055);
+    --ink: #f0f3ef;
+    --muted: #a9b4b3;
+    --dim: #75817f;
+    --gold: #c8a86a;
+    --app-font: "Segoe UI Variable", "Segoe UI", "Nirmala UI", "Amiri", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--app-font);
+    background:
+      radial-gradient(900px 520px at 18% -8%, rgba(88, 95, 160, .20), transparent 64%),
+      radial-gradient(760px 460px at 86% 8%, rgba(163, 125, 64, .09), transparent 68%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(100%, 1260px); margin: 0 auto; padding: 34px 26px 52px; }
+  header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
+  .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: .70rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+  h1 { margin: 0; max-width: 760px; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; font-weight: 680; letter-spacing: -.028em; }
+  .sub { margin: 12px 0 0; max-width: 700px; color: var(--muted); font-size: .96rem; line-height: 1.55; }
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 10px; flex: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px;
+    background: rgba(19, 22, 27, .72); color: var(--muted); font-size: .80rem; font-weight: 600;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .25);
+  }
+  .live-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #8f9be6; box-shadow: 0 0 0 4px rgba(143, 155, 230, .14); }
+  .live-chip b { color: var(--ink); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 18px;
+    min-width: 0; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(180deg, rgba(19, 22, 27, .94), rgba(11, 13, 16, .96));
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .035);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(360px 260px at 18% 0%, rgba(126, 136, 210, .085), transparent 65%);
+  }
+  .card > * { position: relative; }
+  .card-head { display: flex; align-items: flex-start; gap: 13px; }
+  .num {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px;
+    border: 1px solid rgba(200, 168, 106, .34); border-radius: 9px; color: var(--gold);
+    font-size: .76rem; font-weight: 750; letter-spacing: .02em; background: rgba(200, 168, 106, .055);
+  }
+  h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; font-weight: 680; letter-spacing: -.012em; }
+  .card-desc { margin: 5px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.48; }
+  .card-main { display: grid; grid-template-columns: minmax(0, 1fr) 156px; gap: 18px; align-items: center; }
+  .dial-shell { min-width: 0; }
+  .dial {
+    position: relative; aspect-ratio: 1; width: 100%; margin: 0 auto; border-radius: 50%;
+    filter: drop-shadow(0 16px 34px rgba(0, 0, 0, .42));
+  }
+  .dial.big { max-width: 392px; }
+  .dial.mini { max-width: 148px; }
+  .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .dial svg text { font-family: var(--app-font); }
+  .dial .rc-time { fill: #f0f3ef; font-variant-numeric: tabular-nums lining-nums; }
+  .dial .rc-sec, .dial .rc-ampm { fill: #a3b0ab; font-variant-numeric: tabular-nums lining-nums; }
+  .dial .rc-period { fill: #a3b0ab; }
+  .dial .rc-greg { fill: #f0f3ef; }
+  .dial .rc-hijri { fill: #a3b0ab; }
+  .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .mini-label { margin: 0 0 7px; text-align: center; color: var(--dim); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .notes { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 9px; }
+  .notes li { position: relative; padding-left: 13px; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: .46em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .8; }
+  .notes b { display: block; margin-bottom: 1px; color: var(--ink); font-size: .64rem; font-weight: 740; letter-spacing: .10em; text-transform: uppercase; }
+  .notes li.watch::before { background: #8c97a0; }
+  footer.note {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 16px;
+    color: var(--muted); font-size: .80rem; line-height: 1.5; background: rgba(12, 14, 17, .62);
+  }
+  footer.note b { color: var(--ink); font-weight: 680; }
+  .badge { display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 2px; border-radius: 50%; border: 1.8px solid #c9cfd8; color: #f0f3ef; font-size: .76rem; line-height: 1; vertical-align: -4px; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 24px 15px 40px; }
+    .card { padding: 20px 17px 18px; border-radius: 20px; }
+    .card-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .side { align-items: center; }
+    .notes { width: 100%; }
+    .dial.big { max-width: 340px; }
+    .dial.mini { max-width: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Ring-edge marker · four variations</p>
+      <h1>Four takes on the rim marker.</h1>
+      <p class="sub">The same captured 01:23 AM dial and the same spot on the rim. Only the head and the short tail change. Each design keeps the head at the outer edge.</p>
+    </div>
+    <div class="live-chip"><span class="dot"></span><span><b>01:23 AM</b> · Isha · 4 h 30 min left</span></div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="note">
+    <span><b>Forbidden windows:</b> keep the <span class="badge">⊘</span> mark on the rim head. Home-size preview is beside each dial.</span>
+    <span>Same ring · Same marker position</span>
+  </footer>
+</div>
+
+<script>
+(async function () {
+  const [baseSvg, data] = await Promise.all([
+    fetch('./dial-base.svg').then(r => r.text()),
+    fetch('./dial-data.json').then(r => r.json())
+  ]);
+  const C = 500, RAD = Math.PI / 180;
+  const angle = parseFloat((data.handTransform || '').match(/rotate\(([-\d.]+)/)?.[1] || '41.672');
+  const active = data.activeColor || '#1f2c57';
+  const f = n => (+n).toFixed(2);
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const s = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  function mix(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  }
+  const rgba = (hex, a) => { const [r, g, b] = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; };
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  const accent = mix(active, '#b7aef0', .72);
+  const hi = mix(accent, '#ffffff', .30);
+  const deep = mix(accent, active, .45);
+  const edge = luminance(active) > .42 ? '#0b0b0d' : '#ffffff';
+  const pale = '#f4f4fb';
+
+  const halo = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <circle cx="500" cy="64" r="34" fill="${accent}" opacity=".18"/>
+    <path d="M496 114 L496.5 82 L503.5 82 L504 114 Q500 119 496 114 Z" fill="${pale}" stroke="${accent}" stroke-width="2.6" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <circle cx="500" cy="64" r="21.5" fill="#0d0f14" stroke="${edge}" stroke-width="3.8" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <circle cx="500" cy="64" r="12.2" fill="none" stroke="${accent}" stroke-width="4.2"/>
+    <circle cx="500" cy="64" r="4.6" fill="#ffffff" fill-opacity=".96"/>
+  </g>`;
+
+  const gem = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <circle cx="500" cy="66" r="37" fill="${accent}" opacity=".19"/>
+    <path d="M493 84 L495.5 117 Q500 123 504.5 117 L507 84 Z" fill="${pale}" stroke="${accent}" stroke-width="2.8" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <rect x="483" y="49" width="34" height="34" rx="7" transform="rotate(45 500 66)" fill="${accent}" stroke="${edge}" stroke-width="3.7" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <path d="M500 46.5 L482 66 L500 66 Z" fill="#ffffff" fill-opacity=".32"/>
+    <path d="M500 85.5 L518 66 L500 66 Z" fill="${active}" fill-opacity=".52"/>
+    <path d="M500 46.5 L518 66" fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="1.5"/>
+    <circle cx="500" cy="64" r="4.8" fill="#ffffff" fill-opacity=".94"/>
+  </g>`;
+
+  const droplet = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <defs>
+      <linearGradient id="${uid}dropGrad" gradientUnits="userSpaceOnUse" x1="500" y1="43" x2="500" y2="126">
+        <stop offset="0" stop-color="${hi}"/>
+        <stop offset=".46" stop-color="${accent}"/>
+        <stop offset="1" stop-color="${deep}"/>
+      </linearGradient>
+    </defs>
+    <circle cx="500" cy="64" r="35" fill="${accent}" opacity=".19"/>
+    <path d="M500 43 C512.7 43 523 52.4 523 64 C523 76 517 86 508.5 95 C505.5 105 502 117 500 126 C498 117 494.5 105 491.5 95 C483 86 477 76 477 64 C477 52.4 487.3 43 500 43 Z" fill="url(#${uid}dropGrad)" stroke="${edge}" stroke-width="3.6" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <ellipse cx="492.5" cy="58" rx="4.2" ry="7" transform="rotate(-28 492.5 58)" fill="#ffffff" fill-opacity=".62"/>
+    <circle cx="501" cy="69" r="4.4" fill="#ffffff" fill-opacity=".9"/>
+  </g>`;
+
+  const duo = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <circle cx="500" cy="64" r="34" fill="${accent}" opacity=".18"/>
+    <rect x="495.8" y="82" width="8.4" height="31" rx="4.2" fill="${pale}" stroke="${accent}" stroke-width="2.6" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <circle cx="500" cy="118" r="10.4" fill="${pale}" stroke="${accent}" stroke-width="2.8" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <circle cx="500" cy="118" r="3.4" fill="${accent}"/>
+    <circle cx="500" cy="64" r="20.2" fill="${accent}" stroke="${edge}" stroke-width="3.6" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))"/>
+    <circle cx="500" cy="64" r="6.4" fill="#ffffff" fill-opacity=".95"/>
+  </g>`;
+
+  const variants = [
+    { n: '01', title: 'Halo', id: 'halo', overlay: halo,
+      desc: 'A hollow ring head with a bright inner ring. A slim white tail touches the band.',
+      why: 'Lighter than a solid bead. Keeps the round head shape.',
+      watch: 'The inner ring and dot may blur at home size.' },
+    { n: '02', title: 'Gem', id: 'gem', overlay: gem,
+      desc: 'A rounded diamond head with two cut facets. A short white stem points inward.',
+      why: 'A strong silhouette that stands out on the band.',
+      watch: 'Keep the corners soft and the stem short.' },
+    { n: '03', title: 'Droplet', id: 'droplet', overlay: droplet,
+      desc: 'One smooth drop shape: round head at the rim, soft point inward.',
+      why: 'No joint between head and tail. Soft and clean.',
+      watch: 'Do not make the point too long at home size.' },
+    { n: '04', title: 'Duo bead', id: 'duo', overlay: duo,
+      desc: 'A large rim bead linked to a small inner bead by a short white stem.',
+      why: 'Feels like an astrolabe pointer and leads the eye inward.',
+      watch: 'The small inner bead must stay bold at home size.' }
+  ];
+
+  let count = 0;
+  function namespaceSvg(svg, prefix) {
+    return svg
+      .replace(/\bid="([^"]+)"/g, (m, id) => `id="${prefix}_${id}"`)
+      .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${prefix}_${id})`)
+      .replace(/href="#([^"]+)"/g, (m, id) => `href="#${prefix}_${id}"`);
+  }
+  function dialSvg(variant, prefix) {
+    const base = namespaceSvg(baseSvg, prefix);
+    const overlay = variant.overlay({ uid: prefix + '_' });
+    return base.replace('</svg>', overlay + '\n</svg>');
+  }
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = variants.map(v => {
+    const bigId = 'b' + (++count), miniId = 'm' + (++count);
+    return `<article class="card">
+      <div class="card-head">
+        <span class="num">${v.n}</span>
+        <div><h2>${v.title}</h2><p class="card-desc">${v.desc}</p></div>
+      </div>
+      <div class="card-main">
+        <div class="dial-shell"><div class="dial big" aria-label="${v.title}, large preview">${dialSvg(v, bigId)}</div></div>
+        <div class="side">
+          <div><p class="mini-label">Home size</p><div class="dial mini" aria-label="${v.title}, home-size preview">${dialSvg(v, miniId)}</div></div>
+          <ul class="notes">
+            <li><b>Why it works</b>${v.why}</li>
+            <li class="watch"><b>Watch</b>${v.watch}</li>
+          </ul>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

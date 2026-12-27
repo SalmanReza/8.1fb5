@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock design mockups · Prayer Times</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060708;
+    --card: #0d0f12;
+    --card-2: #101318;
+    --line: rgba(255, 255, 255, .09);
+    --line-soft: rgba(255, 255, 255, .055);
+    --ink: #f0f3ef;
+    --muted: #a9b4b3;
+    --dim: #75817f;
+    --gold: #c8a86a;
+    --app-font: "Segoe UI Variable", "Segoe UI", "Nirmala UI", "Amiri", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--app-font);
+    background:
+      radial-gradient(900px 520px at 18% -8%, rgba(88, 95, 160, .20), transparent 64%),
+      radial-gradient(760px 460px at 86% 8%, rgba(163, 125, 64, .09), transparent 68%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(100%, 1320px); margin: 0 auto; padding: 34px 26px 56px; }
+  header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
+  .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: .70rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+  h1 { margin: 0; max-width: 760px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.04; font-weight: 680; letter-spacing: -.028em; }
+  .sub { margin: 12px 0 0; max-width: 720px; color: var(--muted); font-size: .96rem; line-height: 1.55; }
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 10px; flex: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px;
+    background: rgba(19, 22, 27, .72); color: var(--muted); font-size: .80rem; font-weight: 600;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .25);
+  }
+  .live-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #8f9be6; box-shadow: 0 0 0 4px rgba(143, 155, 230, .14); }
+  .live-chip b { color: var(--ink); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 18px;
+    min-width: 0; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(180deg, rgba(19, 22, 27, .94), rgba(11, 13, 16, .96));
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .035);
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(360px 260px at 18% 0%, rgba(126, 136, 210, .085), transparent 65%);
+  }
+  .card > * { position: relative; }
+  .card-head { display: flex; align-items: flex-start; gap: 13px; }
+  .num {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px;
+    border: 1px solid rgba(200, 168, 106, .34); border-radius: 9px; color: var(--gold);
+    font-size: .76rem; font-weight: 750; letter-spacing: .02em; background: rgba(200, 168, 106, .055);
+  }
+  h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; font-weight: 680; letter-spacing: -.012em; }
+  .card-desc { margin: 5px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.48; }
+  .card-main { display: grid; grid-template-columns: minmax(0, 1fr) 164px; gap: 20px; align-items: center; }
+  .card.wide .card-main { grid-template-columns: minmax(0, 440px) minmax(0, 1fr) 164px; align-items: center; gap: 28px; }
+  .card.wide .dial.big { max-width: 440px; }
+  .dial-shell { min-width: 0; }
+  .dial {
+    position: relative; aspect-ratio: 1; width: 100%; margin: 0 auto; border-radius: 50%;
+    filter: drop-shadow(0 16px 34px rgba(0, 0, 0, .42));
+  }
+  .dial.big { max-width: 392px; }
+  .dial.mini { max-width: 154px; }
+  .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .dial svg text { font-family: var(--app-font); }
+  .dial .rc-time { fill: #f0f3ef; font-variant-numeric: tabular-nums lining-nums; }
+  .dial .rc-sec, .dial .rc-ampm { fill: #a3b0ab; font-variant-numeric: tabular-nums lining-nums; }
+  .dial .rc-period { fill: #a3b0ab; }
+  .dial .rc-greg { fill: #f0f3ef; }
+  .dial .rc-hijri { fill: #a3b0ab; }
+  .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .mini-label { margin: 0 0 7px; text-align: center; color: var(--dim); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .notes { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 9px; }
+  .notes li { position: relative; padding-left: 13px; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: .46em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .8; }
+  .notes b { display: block; margin-bottom: 1px; color: var(--ink); font-size: .64rem; font-weight: 740; letter-spacing: .10em; text-transform: uppercase; }
+  .notes li.watch::before { background: #8c97a0; }
+  .wide-copy { min-width: 0; max-width: 440px; }
+  .token-legend { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 3px; color: var(--muted); font-size: .68rem; font-weight: 600; }
+  .token-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .token-legend svg { width: 19px; height: 19px; display: block; }
+  footer.note {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 16px;
+    color: var(--muted); font-size: .80rem; line-height: 1.5; background: rgba(12, 14, 17, .62);
+  }
+  footer.note b { color: var(--ink); font-weight: 680; }
+  .badge { display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 2px; border-radius: 50%; border: 1.8px solid #c9cfd8; color: #f0f3ef; font-size: .76rem; line-height: 1; vertical-align: -4px; }
+  @media (max-width: 1080px) {
+    .card.wide .card-main { grid-template-columns: minmax(0, 1fr) 164px; }
+    .card.wide .wide-copy { grid-column: 1 / -1; max-width: none; order: 3; }
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card.wide { grid-column: auto; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 24px 15px 40px; }
+    .card { padding: 20px 17px 18px; border-radius: 20px; }
+    .card-main, .card.wide .card-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .side { align-items: center; }
+    .notes { width: 100%; }
+    .dial.big { max-width: 340px; }
+    .dial.mini { max-width: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Clock design study · five options</p>
+      <h1>Five ways to mark now.</h1>
+      <p class="sub">The same live ring, captured at 01:23 AM in Karachi. The Isha window is active. Each option removes the long nail and keeps a clear mark at the current time.</p>
+    </div>
+    <div class="live-chip"><span class="dot"></span><span><b>01:23 AM</b> · Isha · 4 h 30 min left</span></div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="note">
+    <span><b>Forbidden windows:</b> keep the <span class="badge">⊘</span> mark. In these designs it sits on the bead, the arc start, the rim head, the fan pearl or the token.</span>
+    <span>Home size on the right of each card.</span>
+  </footer>
+</div>
+
+<script>
+(async function () {
+  const [baseSvg, data] = await Promise.all([
+    fetch('./dial-base.svg').then(r => r.text()),
+    fetch('./dial-data.json').then(r => r.json())
+  ]);
+  const C = 500, RAD = Math.PI / 180;
+  const angle = parseFloat((data.handTransform || '').match(/rotate\(([-\d.]+)/)?.[1] || '41.672');
+  const active = data.activeColor || '#1f2c57';
+  const endAngle = angle + (data.activeSeg.end - data.now) / 43200000 * 360;
+  const f = n => (+n).toFixed(2);
+  const P = (deg, r) => [C + r * Math.sin(deg * RAD), C - r * Math.cos(deg * RAD)];
+  const pts = p => f(p[0]) + ',' + f(p[1]);
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const s = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  function mix(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  }
+  const rgba = (hex, a) => { const [r, g, b] = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; };
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  const accent = mix(active, '#b7aef0', .72);
+  const hi = mix(accent, '#ffffff', .28);
+  const edge = luminance(active) > .42 ? '#0b0b0d' : '#ffffff';
+
+  function arc(r, a0, a1) {
+    const span = ((a1 - a0) % 360 + 360) % 360;
+    const A = P(a0, r), B = P(a0 + span, r);
+    return `M${pts(A)} A${r},${r} 0 ${span > 180 ? 1 : 0} 1 ${pts(B)}`;
+  }
+  function sector(r0, r1, a0, a1) {
+    const A = P(a0, r1), B = P(a1, r1), D = P(a1, r0), E = P(a0, r0);
+    const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+    return `M${pts(A)} A${r1},${r1} 0 ${large} 1 ${pts(B)} L${pts(D)} A${r0},${r0} 0 ${large} 0 ${pts(E)} Z`;
+  }
+
+  const bead = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <circle cx="500" cy="71" r="32" fill="${accent}" opacity=".17"/>
+    <rect x="491.5" y="41.5" width="17" height="29" rx="7" fill="${accent}" stroke="${edge}" stroke-width="3" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))"/>
+    <circle cx="500" cy="71" r="20.2" fill="${accent}" stroke="${edge}" stroke-width="3.6" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))"/>
+    <circle cx="500" cy="71" r="6.6" fill="#ffffff" fill-opacity=".94"/>
+  </g>`;
+
+  const progress = ({ uid }) => {
+    const a0 = angle + 1.3, a1 = endAngle - .8;
+    return `<g class="ov">
+      <path d="${arc(447, a0, a1)}" fill="none" stroke="${hi}" stroke-width="9.2" stroke-linecap="round" style="filter:drop-shadow(0 0 9px ${rgba(hi, .8)})"/>
+      <path d="${arc(447, a0, a1)}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      <circle cx="${f(P(a1, 447)[0])}" cy="${f(P(a1, 447)[1])}" r="5.2" fill="#ffffff" style="filter:drop-shadow(0 0 5px ${rgba(hi, .9)})"/>
+      <g transform="rotate(${f(angle)} 500 500)">
+        <circle cx="500" cy="58" r="27" fill="${accent}" opacity=".22"/>
+        <circle cx="500" cy="58" r="15.5" fill="${accent}" stroke="${edge}" stroke-width="3.6" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))"/>
+        <circle cx="500" cy="58" r="5.5" fill="#ffffff" fill-opacity=".96"/>
+      </g>
+    </g>`;
+  };
+
+  const fan = ({ uid }) => {
+    const a0 = angle - 7.2, a1 = angle + 7.2;
+    return `<g class="ov">
+      <defs>
+        <radialGradient id="${uid}fanGrad" gradientUnits="userSpaceOnUse" cx="500" cy="500" r="452">
+          <stop offset="0" stop-color="${accent}" stop-opacity="0"/>
+          <stop offset=".50" stop-color="${accent}" stop-opacity="0"/>
+          <stop offset=".64" stop-color="${accent}" stop-opacity=".075"/>
+          <stop offset=".82" stop-color="${accent}" stop-opacity=".28"/>
+          <stop offset="1" stop-color="${hi}" stop-opacity=".68"/>
+        </radialGradient>
+      </defs>
+      <path d="${sector(238, 451, a0, a1)}" fill="url(#${uid}fanGrad)" style="filter:drop-shadow(0 0 14px ${rgba(accent, .28)})"/>
+      <path d="${arc(447, a0, a1)}" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 9px ${rgba(accent, .9)})"/>
+      <path d="${arc(447, angle - 1.4, angle + 1.4)}" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".92"/>
+      <g transform="rotate(${f(angle)} 500 500)">
+        <circle cx="500" cy="71" r="21" fill="${accent}" opacity=".25"/>
+        <circle cx="500" cy="71" r="12.5" fill="#f8f9ff" stroke="${accent}" stroke-width="2.8" style="filter:drop-shadow(0 0 7px ${rgba(accent, .85)})"/>
+      </g>
+    </g>`;
+  };
+
+  const edgeMarker = ({ uid }) => `<g class="ov" transform="rotate(${f(angle)} 500 500)">
+    <circle cx="500" cy="64" r="32" fill="${accent}" opacity=".18"/>
+    <path d="M494.5 113 L488 80 L512 80 L505.5 113 Q500 118 494.5 113 Z" fill="${accent}" stroke="${edge}" stroke-width="3.4" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))"/>
+    <circle cx="500" cy="64" r="20.2" fill="${accent}" stroke="${edge}" stroke-width="3.6" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))"/>
+    <circle cx="500" cy="64" r="6.6" fill="#ffffff" fill-opacity=".93"/>
+  </g>`;
+
+  const moon = ({ uid }) => {
+    const [mx, my] = P(angle, 429);
+    return `<g class="ov">
+      <defs>
+        <radialGradient id="${uid}moonGlow">
+          <stop offset="0" stop-color="#f6e3ad" stop-opacity=".52"/>
+          <stop offset=".55" stop-color="#f6e3ad" stop-opacity=".17"/>
+          <stop offset="1" stop-color="#f6e3ad" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="${uid}moonMask" maskUnits="userSpaceOnUse" x="${f(mx - 34)}" y="${f(my - 34)}" width="68" height="68">
+          <circle cx="${f(mx)}" cy="${f(my)}" r="21.5" fill="#ffffff"/>
+          <circle cx="${f(mx + 9.5)}" cy="${f(my - 4.4)}" r="18" fill="#000000"/>
+        </mask>
+      </defs>
+      <circle cx="${f(mx)}" cy="${f(my)}" r="45" fill="url(#${uid}moonGlow)"/>
+      <circle cx="${f(mx)}" cy="${f(my)}" r="21.5" fill="#f8efd8" mask="url(#${uid}moonMask)" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 8px rgba(246,227,173,.48))"/>
+      <circle cx="${f(mx + 20)}" cy="${f(my - 17)}" r="2.1" fill="#f8efd8" opacity=".9"/>
+      <circle cx="${f(mx - 4)}" cy="${f(my + 22)}" r="1.5" fill="#f8efd8" opacity=".72"/>
+    </g>`;
+  };
+
+  const variants = [
+    { n: '01', title: 'Bead on the band', id: 'bead', overlay: bead,
+      desc: 'A round bead sits on the active band in its colour. A short tab touches the rim.',
+      why: 'Clean and calm. Works at home size.',
+      watch: 'Add a few minute ticks near the bead for exact minutes.' },
+    { n: '02', title: 'Progress arc', id: 'progress', overlay: progress,
+      desc: 'A bright arc runs from now to the end of the active window. It gets shorter as the window closes.',
+      why: 'Shows the time left in one glance.',
+      watch: 'This is a countdown arc. On the rolling ring, now is the start of the window.' },
+    { n: '03', title: 'Light fan', id: 'fan', overlay: fan,
+      desc: 'A soft fan of light points from near the centre to the rim. The rim edge is stronger.',
+      why: 'Fits the astrolabe and has no hard line.',
+      watch: 'Keep the fan faint so band labels stay clear.' },
+    { n: '04', title: 'Ring-edge marker', id: 'edge', overlay: edgeMarker,
+      desc: 'A round head sits on the outer edge. A short, broad tail points inward.',
+      why: 'Keeps a clock-hand feel without the long nail.',
+      watch: 'Keep the head clear of long band labels.' },
+    { n: '05', title: 'Sun / moon token', id: 'moon', overlay: moon,
+      desc: 'A small moon marks night and a gold sun marks day. The token moves along the active band.',
+      why: 'Warm and natural. Fits the astrolabe theme.',
+      watch: 'Keep rays small at home size. Do not make it look like the real sky panel.', wide: true,
+      legend: true }
+  ];
+
+  let count = 0;
+  function namespaceSvg(svg, prefix) {
+    return svg
+      .replace(/\bid="([^"]+)"/g, (m, id) => `id="${prefix}_${id}"`)
+      .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${prefix}_${id})`)
+      .replace(/href="#([^"]+)"/g, (m, id) => `href="#${prefix}_${id}"`);
+  }
+  function dialSvg(variant, prefix) {
+    const base = namespaceSvg(baseSvg, prefix);
+    const overlay = variant.overlay({ uid: prefix + '_' });
+    return base.replace('</svg>', overlay + '\n</svg>');
+  }
+  const sunIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f4d57f" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g><circle cx="12" cy="12" r="4.4" fill="#f4d57f"/></svg>`;
+  const moonIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 3.8a8.1 8.1 0 1 0 5.6 11.6A6.5 6.5 0 0 1 14.6 3.8Z" fill="#f8efd8"/></svg>`;
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = variants.map(v => {
+    const bigId = 'b' + (++count), miniId = 'm' + (++count);
+    return `<article class="card${v.wide ? ' wide' : ''}">
+      <div class="card-head">
+        <span class="num">${v.n}</span>
+        <div><h2>${v.title}</h2><p class="card-desc">${v.desc}</p></div>
+      </div>
+      <div class="card-main">
+        <div class="dial-shell"><div class="dial big" aria-label="${v.title}, large preview">${dialSvg(v, bigId)}</div></div>
+        ${v.wide ? `<div class="wide-copy"><ul class="notes">
+          <li><b>Why it works</b>${v.why}</li>
+          <li class="watch"><b>Watch</b>${v.watch}</li>
+        </ul></div>` : ''}
+        <div class="side">
+          <div><p class="mini-label">Home size</p><div class="dial mini" aria-label="${v.title}, home-size preview">${dialSvg(v, miniId)}</div></div>
+          ${v.legend ? `<div class="token-legend"><span>${sunIcon}Day</span><span>${moonIcon}Night</span></div>` : `<ul class="notes">
+            <li><b>Why it works</b>${v.why}</li>
+            <li class="watch"><b>Watch</b>${v.watch}</li>
+          </ul>`}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

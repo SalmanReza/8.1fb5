@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One forbidden colour · Prayer Times mockups</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060708;
+    --line: rgba(255, 255, 255, .09);
+    --line-soft: rgba(255, 255, 255, .055);
+    --ink: #f0f3ef;
+    --muted: #a9b4b3;
+    --dim: #75817f;
+    --gold: #c8a86a;
+    --app-font: "Segoe UI Variable", "Segoe UI", "Nirmala UI", "Amiri", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--app-font);
+    background:
+      radial-gradient(900px 520px at 16% -8%, rgba(88, 95, 160, .20), transparent 64%),
+      radial-gradient(760px 460px at 86% 8%, rgba(163, 125, 64, .09), transparent 68%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(100%, 1420px); margin: 0 auto; padding: 34px 26px 52px; }
+  header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
+  .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: .70rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+  h1 { margin: 0; max-width: 800px; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; font-weight: 680; letter-spacing: -.028em; }
+  .sub { margin: 12px 0 0; max-width: 800px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 10px; flex: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px;
+    background: rgba(19, 22, 27, .72); color: var(--muted); font-size: .80rem; font-weight: 600;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .25);
+  }
+  .live-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(200, 168, 106, .14); }
+  .live-chip b { color: var(--ink); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  .card {
+    position: relative; min-width: 0; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--pick) 7%, #12151a), #0b0d10 42%);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .035);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(320px 220px at 14% 0%, color-mix(in srgb, var(--pick) 15%, transparent), transparent 68%);
+  }
+  .card > * { position: relative; }
+  .pick-head { display: flex; align-items: center; gap: 12px; }
+  .swatch {
+    width: 34px; height: 34px; flex: none; border-radius: 11px; background: var(--pick);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 0 20px color-mix(in srgb, var(--pick) 38%, transparent);
+  }
+  .pick-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h2 { margin: 0; font-size: 1.14rem; line-height: 1.2; font-weight: 680; letter-spacing: -.012em; }
+  .hex { margin-top: 3px; color: var(--dim); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .68rem; letter-spacing: .02em; }
+  .best {
+    display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid rgba(200, 168, 106, .40); border-radius: 999px;
+    color: var(--gold); background: rgba(200, 168, 106, .10); font-size: .56rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .desc { margin: 11px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.48; }
+  .big-block { margin-top: 14px; }
+  .dial-meta { max-width: 340px; margin: 0 auto 6px; display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: .60rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; }
+  .dial-meta span:last-child { color: color-mix(in srgb, var(--muted) 80%, transparent); text-align: right; }
+  .dial { position: relative; width: 100%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; filter: drop-shadow(0 16px 34px rgba(0, 0, 0, .42)); }
+  .dial.big { max-width: 340px; }
+  .dial.mini { max-width: 146px; }
+  .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .dial svg text { font-family: var(--app-font); }
+  .dial .rc-time, .dial .rc-greg { fill: var(--dial-ink, #f0f3ef); font-variant-numeric: tabular-nums lining-nums; }
+  .dial .rc-sec, .dial .rc-ampm, .dial .rc-period, .dial .rc-hijri { fill: var(--dial-mute, #a3b0ab); font-variant-numeric: tabular-nums lining-nums; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; align-items: end; }
+  .mini-block { min-width: 0; text-align: center; }
+  .mini-label { margin: 6px 0 0; color: var(--dim); font-size: .60rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; }
+  .themes { margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line-soft); }
+  .themes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+  .themes-title { color: var(--ink); font-size: .62rem; font-weight: 740; letter-spacing: .11em; text-transform: uppercase; }
+  .themes-note { color: var(--dim); font-size: .61rem; }
+  .theme-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+  .theme-chip { display: block; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; overflow: hidden; cursor: help; }
+  .theme-chip.is-shown { outline: 1.5px solid rgba(200, 168, 106, .85); outline-offset: 1px; }
+  .theme-chip svg { display: block; width: 100%; height: 100%; }
+  .mark-row { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
+  .mark { width: 44px; height: 44px; flex: none; border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(255, 255, 255, .025); }
+  .mark svg { display: block; width: 100%; height: 100%; }
+  .mark-copy { color: var(--muted); font-size: .67rem; line-height: 1.35; }
+  .mark-copy b { display: block; margin-bottom: 1px; color: var(--ink); font-size: .58rem; font-weight: 740; letter-spacing: .10em; text-transform: uppercase; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+  .stat { padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(255, 255, 255, .02); min-width: 0; }
+  .stat b { display: block; color: var(--ink); font-size: .90rem; font-weight: 680; line-height: 1.1; letter-spacing: -.01em; }
+  .stat span { display: block; margin-top: 3px; color: var(--dim); font-size: .58rem; line-height: 1.3; text-transform: uppercase; letter-spacing: .06em; }
+  .watch { position: relative; margin: 12px 0 0; padding-left: 13px; color: var(--muted); font-size: .70rem; line-height: 1.45; }
+  .watch::before { content: ""; position: absolute; left: 0; top: .46em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .8; }
+  footer.note {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 16px;
+    color: var(--muted); font-size: .78rem; line-height: 1.5; background: rgba(12, 14, 17, .62);
+  }
+  footer.note b { color: var(--ink); font-weight: 680; }
+  footer.note .ref { color: var(--dim); font-size: .72rem; }
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 24px 15px 40px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card:last-child { grid-column: auto; }
+    .card { padding: 20px 17px 18px; border-radius: 20px; }
+    .dial.big { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Forbidden time · one colour</p>
+      <h1>One pause colour for every theme.</h1>
+      <p class="sub">Three ideas for one shared colour across Shurūq, Zawāl and Ghurūb. Each clock shows 06:00, when all three pauses are in view. The edge, the <b>⊘</b> mark and the gem all use the same colour.</p>
+    </div>
+    <div class="live-chip"><span class="dot"></span><span><b>3 ideas</b> · 20 themes</span></div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="note">
+    <span><b>Theme chips:</b> each small chip shows one theme's surface, clock face and pause colour. Gold outlines mark the three themes shown as full clocks.</span>
+    <span class="ref">Lowest contrast measured on all 20 theme surfaces and clock faces · ⊘ contrast measured on the dark pad #171922</span>
+  </footer>
+</div>
+
+<script>
+(async function () {
+  const base = './single-color/';
+  const [themes, svgObsidian, svgGraphite, svgSandstone] = await Promise.all([
+    fetch(base + 'themes.json').then(r => r.json()),
+    fetch(base + 'obsidian-0600.svg').then(r => r.text()),
+    fetch(base + 'graphite-0600.svg').then(r => r.text()),
+    fetch(base + 'sandstone-0600.svg').then(r => r.text())
+  ]);
+  const FB_BG = '#171922';
+  const OLD_ZONES = new Set(['#00E5B0', '#ED45D3', '#FF3547']);
+  const C = 500;
+
+  const hexRgb = hex => {
+    const h = hex.replace('#', '');
+    const s = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  };
+  const mix = (a, b, t) => '#' + hexRgb(a).map((v, i) => Math.round(v + (hexRgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const f = n => (+n).toFixed(2);
+
+  function namespaceSvg(svg, prefix) {
+    return svg
+      .replace(/\bid="([^"]+)"/g, (m, id) => `id="${prefix}_${id}"`)
+      .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${prefix}_${id})`)
+      .replace(/href="#([^"]+)"/g, (m, id) => `href="#${prefix}_${id}"`);
+  }
+
+  function themedDial(raw, colour, prefix, theme) {
+    const host = document.createElement('div');
+    host.innerHTML = namespaceSvg(raw, prefix);
+    const svg = host.querySelector('svg');
+    const tint = mix(FB_BG, colour, .30);
+    svg.querySelectorAll('.rc-fb-band').forEach(p => {
+      p.setAttribute('fill', tint);
+      p.setAttribute('stroke', colour);
+    });
+    svg.querySelectorAll('*').forEach(el => {
+      for (const attr of ['fill', 'stroke']) {
+        const v = el.getAttribute(attr);
+        if (v && OLD_ZONES.has(v.toUpperCase())) el.setAttribute(attr, colour);
+      }
+    });
+    const style = `--dial-ink:${theme.ink};--dial-mute:${theme.mute}`;
+    return `<div class="dial ${prefix.endsWith('_o') ? 'big' : 'mini'}" style="${style}">${svg.outerHTML}</div>`;
+  }
+
+  function markerSvg(colour) {
+    return `<svg viewBox="0 0 72 72" aria-hidden="true">
+      <circle cx="33" cy="32" r="23" fill="${colour}" opacity=".18"/>
+      <rect x="23" y="22" width="20" height="20" rx="5" transform="rotate(45 33 32)" fill="${colour}" stroke="#0B0B0D" stroke-width="2.2"/>
+      <path d="M33 22.5 L25 32 L33 32 Z" fill="#FFFFFF" fill-opacity=".36"/>
+      <path d="M33 41.5 L41 32 L33 32 Z" fill="#000000" fill-opacity=".28"/>
+      <circle cx="33" cy="31" r="2.9" fill="#0B0B0D" fill-opacity=".94"/>
+      <circle cx="52" cy="50" r="8.2" fill="#0E1015" stroke="${colour}" stroke-width="2.1"/>
+      <path d="M46.5 55.5 L57.5 44.5" stroke="${colour}" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function themeChip(theme, colour) {
+    const tint = mix(FB_BG, colour, .30);
+    const shown = ['Obsidian', 'Graphite', 'Sandstone'].includes(theme.name);
+    return `<span class="theme-chip${shown ? ' is-shown' : ''}" title="${esc(theme.name)} · ${theme.mode}" style="background:${theme.surface}">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="14.7" fill="none" stroke="${tint}" stroke-width="6.1"/>
+        <circle cx="20" cy="20" r="17.8" fill="none" stroke="${colour}" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="11.6" fill="none" stroke="${colour}" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="10.4" fill="${theme.face}"/>
+      </svg>
+    </span>`;
+  }
+
+  const ideas = [
+    {
+      id: 'amber', name: 'Amber pause', colour: '#AA7E31', best: true,
+      desc: 'Warm bronze-amber. It matches the app\'s gold accents and reads as “stop and check”.',
+      stats: [['3.25:1', 'lowest contrast'], ['4.79:1', '⊘ on dark pad']],
+      watch: 'The strongest all-theme fit. Clear on cool and warm themes.'
+    },
+    {
+      id: 'slate', name: 'Slate pause', colour: '#6C88A7',
+      desc: 'Cool blue-grey. Calm and neutral, and it stays apart from the prayer colours.',
+      stats: [['3.24:1', 'lowest contrast'], ['4.77:1', '⊘ on dark pad']],
+      watch: 'Keep it grey enough so it does not look like the Dhuhr blue.'
+    },
+    {
+      id: 'clay', name: 'Clay pause', colour: '#BD7165',
+      desc: 'Muted terracotta. A warm stop tone that fits earth and sunset themes.',
+      stats: [['3.23:1', 'lowest contrast'], ['4.77:1', '⊘ on dark pad']],
+      watch: 'Close to the warm Asr and Maghrib bands. Keep the ⊘ mark clear.'
+    }
+  ];
+
+  const byName = Object.fromEntries(themes.map(t => [t.name, t]));
+  const grid = document.getElementById('grid');
+  grid.innerHTML = ideas.map(idea => {
+    const colour = idea.colour;
+    const o = themedDial(svgObsidian, colour, idea.id + '_o', byName.Obsidian);
+    const g = themedDial(svgGraphite, colour, idea.id + '_g', byName.Graphite);
+    const s = themedDial(svgSandstone, colour, idea.id + '_s', byName.Sandstone);
+    const chips = themes.map(t => themeChip(t, colour)).join('');
+    return `<article class="card" style="--pick:${colour}">
+      <div class="pick-head">
+        <span class="swatch" aria-hidden="true"></span>
+        <div>
+          <div class="pick-title-row"><h2>${idea.name}</h2>${idea.best ? '<span class="best">Best fit</span>' : ''}</div>
+          <div class="hex">${colour}</div>
+        </div>
+      </div>
+      <p class="desc">${idea.desc}</p>
+
+      <div class="big-block">
+        <div class="dial-meta"><span>Obsidian · dark</span><span>06:00 · three pauses</span></div>
+        ${o}
+      </div>
+
+      <div class="duo">
+        <div class="mini-block">${g}<p class="mini-label">Graphite · dark</p></div>
+        <div class="mini-block">${s}<p class="mini-label">Sandstone · light</p></div>
+      </div>
+
+      <div class="themes">
+        <div class="themes-head"><span class="themes-title">All 20 themes</span><span class="themes-note">surface + face + pause</span></div>
+        <div class="theme-grid">${chips}</div>
+      </div>
+
+      <div class="mark-row">
+        <span class="mark">${markerSvg(colour)}</span>
+        <div class="mark-copy"><b>Active pause marker</b>At 06:00 Fajr is active, so the dial gem is purple. During a pause, the gem, tail edge and ⊘ use this colour.</div>
+      </div>
+
+      <div class="stats">
+        ${idea.stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}
+      </div>
+      <p class="watch">${idea.watch}</p>
+    </article>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

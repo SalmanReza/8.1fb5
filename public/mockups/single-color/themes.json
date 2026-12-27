@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Obsidian",
+    "mode": "dark",
+    "bg": "#000000",
+    "surface": "#131416",
+    "face": "#070708",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Midnight",
+    "mode": "dark",
+    "bg": "#040d26",
+    "surface": "#101f44",
+    "face": "#081331",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Evergreen",
+    "mode": "dark",
+    "bg": "#091a15",
+    "surface": "#142f24",
+    "face": "#0d211a",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Imperial",
+    "mode": "dark",
+    "bg": "#190d31",
+    "surface": "#321951",
+    "face": "#22113c",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Burgundy",
+    "mode": "dark",
+    "bg": "#280e1c",
+    "surface": "#401f2a",
+    "face": "#301421",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Carbon",
+    "mode": "dark",
+    "bg": "#181819",
+    "surface": "#282829",
+    "face": "#1e1e1f",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Arabian Night",
+    "mode": "dark",
+    "bg": "#211609",
+    "surface": "#382714",
+    "face": "#291c0d",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Abyss",
+    "mode": "dark",
+    "bg": "#011c24",
+    "surface": "#07313b",
+    "face": "#03232c",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Eclipse",
+    "mode": "dark",
+    "bg": "#1b0712",
+    "surface": "#370e20",
+    "face": "#250917",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Graphite",
+    "mode": "dark",
+    "bg": "#1c2531",
+    "surface": "#2c3848",
+    "face": "#222c39",
+    "ink": "#f0f3ef",
+    "mute": "#a3b0ab"
+  },
+  {
+    "name": "Porcelain",
+    "mode": "light",
+    "bg": "#f2f6f4",
+    "surface": "#ffffff",
+    "face": "#fcfdfc",
+    "ink": "#202823",
+    "mute": "#545e58"
+  },
+  {
+    "name": "Parchment",
+    "mode": "light",
+    "bg": "#f5e9d1",
+    "surface": "#fff7e8",
+    "face": "#fdf4e2",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Glacier",
+    "mode": "light",
+    "bg": "#dfedff",
+    "surface": "#f5faff",
+    "face": "#f0f7ff",
+    "ink": "#202823",
+    "mute": "#545e58"
+  },
+  {
+    "name": "Sakura",
+    "mode": "light",
+    "bg": "#ffe5ee",
+    "surface": "#fff7f9",
+    "face": "#fff3f6",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Lavender",
+    "mode": "light",
+    "bg": "#ede6ff",
+    "surface": "#faf7ff",
+    "face": "#f7f3ff",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Sage",
+    "mode": "light",
+    "bg": "#e0ecd7",
+    "surface": "#f5f9ef",
+    "face": "#f0f6e9",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Sandstone",
+    "mode": "light",
+    "bg": "#f4dfcf",
+    "surface": "#fff4ed",
+    "face": "#fcefe6",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Lagoon",
+    "mode": "light",
+    "bg": "#d6f3f1",
+    "surface": "#effdfb",
+    "face": "#e9fbf9",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Platinum",
+    "mode": "light",
+    "bg": "#e3e7ed",
+    "surface": "#f8f9fb",
+    "face": "#f3f5f8",
+    "ink": "#202823",
+    "mute": "#505a54"
+  },
+  {
+    "name": "Sunrise",
+    "mode": "light",
+    "bg": "#ffe6cc",
+    "surface": "#fff8ee",
+    "face": "#fff4e6",
+    "ink": "#202823",
+    "mute": "#505a54"
+  }
+]
